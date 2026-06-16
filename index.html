@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="description" content="水路をつなげて水を流す、やさしいパズルゲーム">
+  <title>みずのみちパズル</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- パスワード画面 -->
+  <div id="screen-password" class="screen screen-password">
+    <div class="auth-card">
+      <h1>みずのみちパズル</h1>
+      <p class="auth-lead">パスワードを入力してください</p>
+      <input id="password-input" type="password" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="パスワード">
+      <p id="password-error" class="auth-error hidden">パスワードが違います</p>
+      <button id="btn-password" class="btn btn-primary btn-block">はじめる</button>
+    </div>
+  </div>
+
+  <!-- ステージ選択 -->
+  <div id="screen-menu" class="screen hidden">
+    <div class="app app-wide">
+      <header class="header">
+        <h1>ステージを選ぶ</h1>
+        <p class="subtitle" id="menu-summary">クリア 0 / 1200</p>
+      </header>
+      <div class="menu-actions">
+        <button id="btn-continue" class="btn btn-primary">つづきから</button>
+      </div>
+      <div id="level-grid" class="level-grid" role="list"></div>
+      <footer class="footer">
+        <p id="menu-storage-note">水色＝クリア済み　タップでそのステージを遊べます</p>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ゲーム画面 -->
+  <div id="screen-game" class="screen hidden">
+    <div class="app">
+      <header class="header">
+        <h1>みずのみちパズル</h1>
+        <p class="subtitle">水路をタップして回転させ、すべての木に水を届けましょう</p>
+      </header>
+
+      <div class="toolbar">
+        <div class="level-info">
+          <span id="level-label">ステージ 1</span>
+          <span id="level-progress" class="progress"></span>
+        </div>
+        <div class="buttons">
+          <button id="btn-menu" class="btn btn-secondary">一覧</button>
+          <button id="btn-guide" class="btn btn-secondary" title="攻略手順">手順</button>
+          <button id="btn-hint" class="btn btn-secondary" title="ヒント">💡</button>
+          <button id="btn-reset" class="btn btn-secondary">↺</button>
+        </div>
+      </div>
+
+      <section id="guide-panel" class="guide-panel hidden" aria-live="polite">
+        <div class="guide-head">
+          <div>
+            <h2>攻略手順</h2>
+            <p id="guide-summary">残り手順を計算中です</p>
+          </div>
+          <button id="btn-guide-close" class="guide-close" type="button" aria-label="攻略手順を閉じる">×</button>
+        </div>
+        <div id="guide-next" class="guide-next"></div>
+        <ol id="guide-list" class="guide-list"></ol>
+      </section>
+
+      <div class="board-wrap">
+        <canvas id="board" aria-label="パズル盤面"></canvas>
+        <div id="overlay" class="overlay hidden">
+          <div class="overlay-card">
+            <div class="overlay-icon">🌳</div>
+            <h2 id="overlay-title">クリア！</h2>
+            <p id="overlay-message">すべての木が元気になりました</p>
+            <button id="btn-next" class="btn btn-primary">次のステージへ</button>
+            <button id="btn-clear-menu" class="btn btn-secondary btn-overlay-sub">ステージ一覧へ</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="status-bar">
+        <span id="status-text">水路をタップして回転できます</span>
+      </div>
+
+      <footer class="footer">
+        <p id="footer-note">タップ（クリック）で水路が90°回転します</p>
+      </footer>
+    </div>
+  </div>
+
+  <script src="js/tiles.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/generator.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
